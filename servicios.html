@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nuestros Servicios - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB',
+            },
+            boxShadow: {
+              'card': '0px 4px 6px rgba(0, 0, 0, 0.1)', 'elevated': '0px 10px 15px rgba(0, 0, 0, 0.1)',
+            },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-neutral-bg font-sans">
+    <div class="flex flex-col min-h-screen">
+        <header class="sticky top-0 z-50 bg-neutral-white shadow-md h-[80px]">
+            <nav class="container mx-auto px-[24px] flex justify-between items-center h-full">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-dark font-poppins">CitaFácil</span>
+                </a>
+                <div class="hidden md:flex items-center gap-[40px]">
+                    <a href="index.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Inicio</a>
+                    <a href="servicios.html" class="text-base font-semibold text-primary transition-colors cursor-pointer">Servicios</a>
+                    <a href="mis-citas.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Mis Citas</a>
+                </div>
+                <div class="flex items-center gap-4">
+                     <a href="admin-login.html" class="text-base font-semibold rounded-md py-[8px] px-[16px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100 text-sm hidden sm:block">Administrador</a>
+                     <a href="servicios.html" class="text-base font-semibold rounded-md transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 py-[12px] px-[24px]">Reservar</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow container mx-auto px-4 py-[64px]">
+            <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-neutral-dark">Nuestros Servicios</h1>
+                <p class="text-lg text-neutral-soft mt-2">Selecciona el servicio que deseas para continuar.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-12" id="services-container">
+                <!-- Service Card 1 -->
+                <div id="service-1" class="service-card relative bg-neutral-white rounded-lg p-[24px] shadow-card text-center flex flex-col items-center cursor-pointer border-2 transition-all duration-300 ease-in-out border-transparent hover:border-primary hover:-translate-y-2 hover:shadow-elevated" data-id="1" data-name="Corte de Cabello" data-price="25000" data-duration="30">
+                    <div class="text-5xl mb-4 text-primary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><line x1="20" y1="4" x2="8.12" y2="15.88"></line><line x1="14.47" y1="14.48" x2="20" y2="20"></line><line x1="8.12" y1="8.12" x2="12" y2="12"></line></svg></div>
+                    <h3 class="text-2xl font-bold text-neutral-dark mb-2">Corte de Cabello</h3>
+                    <p class="text-base text-neutral-soft mb-4 flex-grow">Corte clásico o moderno para un estilo impecable.</p>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-xl font-bold text-primary">$25.000</p>
+                        <p class="text-sm text-neutral-soft">/ 30 min</p>
+                    </div>
+                </div>
+                <!-- Service Card 2 -->
+                <div id="service-2" class="service-card relative bg-neutral-white rounded-lg p-[24px] shadow-card text-center flex flex-col items-center cursor-pointer border-2 transition-all duration-300 ease-in-out border-transparent hover:border-primary hover:-translate-y-2 hover:shadow-elevated" data-id="2" data-name="Diseño de Barba" data-price="15000" data-duration="20">
+                    <div class="text-5xl mb-4 text-secondary"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16.6 19.8c.2-.2.3-.5.2-.8l-1.6-4.2c-.2-.5-.3-1.1-.3-1.6V10c0-2.2-1.8-4-4-4s-4 1.8-4 4v3.1c0 .6-.1 1.1-.3 1.6l-1.6 4.2c-.1.3 0 .6.2.8.2.3.5.4.8.4h10c.3 0 .6-.1.8-.4z"></path><path d="M18 6s-2-4-6-4-6 4-6 4"></path></svg></div>
+                    <h3 class="text-2xl font-bold text-neutral-dark mb-2">Diseño de Barba</h3>
+                    <p class="text-base text-neutral-soft mb-4 flex-grow">Perfilado y diseño profesional para tu barba.</p>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-xl font-bold text-primary">$15.000</p>
+                        <p class="text-sm text-neutral-soft">/ 20 min</p>
+                    </div>
+                </div>
+                <!-- Service Card 3 -->
+                <div id="service-3" class="service-card relative bg-neutral-white rounded-lg p-[24px] shadow-card text-center flex flex-col items-center cursor-pointer border-2 transition-all duration-300 ease-in-out border-transparent hover:border-primary hover:-translate-y-2 hover:shadow-elevated" data-id="3" data-name="Combo Completo" data-price="35000" data-duration="50">
+                    <div class="text-5xl mb-4 text-success"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8-5.8 1.9 5.8 1.9L12 21l1.9-5.8 5.8-1.9-5.8-1.9L12 3z"></path><path d="M5 3v4"></path><path d="M19 17v4"></path><path d="M3 5h4"></path><path d="M17 19h4"></path></svg></div>
+                    <h3 class="text-2xl font-bold text-neutral-dark mb-2">Combo Completo</h3>
+                    <p class="text-base text-neutral-soft mb-4 flex-grow">Corte + Barba + Tratamiento para una renovación total.</p>
+                    <div class="flex items-baseline gap-2">
+                        <p class="text-xl font-bold text-primary">$35.000</p>
+                        <p class="text-sm text-neutral-soft">/ 50 min</p>
+                    </div>
+                </div>
+            </div>
+            <div class="flex justify-center">
+                <a id="continue-button" href="agendar.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 opacity-50 pointer-events-none">
+                    Seleccionar Fecha y Hora
+                </a>
+            </div>
+        </main>
+
+        <footer class="bg-neutral-dark text-neutral-light mt-auto">
+            <div class="container mx-auto px-[24px] py-[48px] text-center">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                     <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-white font-poppins">CitaFácil</span>
+                </div>
+                <p class="text-neutral-soft">&copy; 2024 CitaFácil - BarberHouse. Todos los derechos reservados.</p>
+                <p class="text-sm text-neutral-medium mt-2">Proyecto Universitario - 2025</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/servicios.js" defer></script>
+</body>
+</html>

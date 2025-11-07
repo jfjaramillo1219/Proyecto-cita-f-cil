@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Clientes - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: { sans: ['Inter', 'sans-serif'], poppins: ['Poppins', 'sans-serif'], },
+            colors: { 'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB', },
+            boxShadow: { 'card': '0px 4px 6px rgba(0, 0, 0, 0.1)', },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="font-sans">
+    <div class="flex h-screen bg-neutral-bg">
+        <aside class="w-[240px] bg-neutral-dark text-neutral-light flex-shrink-0 flex flex-col h-full">
+            <div class="h-[80px] flex items-center px-[24px]">
+                <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                <span class="text-xl font-bold text-neutral-white font-poppins ml-3">CitaFácil</span>
+            </div>
+            <nav class="flex-1 mt-8">
+                <a href="dashboard.html" class="flex items-center h-[48px] px-[24px] cursor-pointer transition-colors text-neutral-soft hover:bg-neutral-medium hover:text-neutral-white">
+                    <span class="mr-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"></rect><rect x="14" y="3" width="7" height="7"></rect><rect x="14" y="14" width="7" height="7"></rect><rect x="3" y="14" width="7" height="7"></rect></svg></span>
+                    <span class="font-medium">Dashboard</span>
+                </a>
+                <a href="calendario.html" class="flex items-center h-[48px] px-[24px] cursor-pointer transition-colors text-neutral-soft hover:bg-neutral-medium hover:text-neutral-white">
+                    <span class="mr-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></span>
+                    <span class="font-medium">Calendario</span>
+                </a>
+                <a href="clientes.html" class="flex items-center h-[48px] px-[24px] cursor-pointer transition-colors bg-primary text-neutral-white">
+                    <span class="mr-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg></span>
+                    <span class="font-medium">Clientes</span>
+                </a>
+                <a href="reportes.html" class="flex items-center h-[48px] px-[24px] cursor-pointer transition-colors text-neutral-soft hover:bg-neutral-medium hover:text-neutral-white">
+                    <span class="mr-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"></path><path d="m18 9-5 5-4-4-3 3"></path></svg></span>
+                    <span class="font-medium">Reportes</span>
+                </a>
+            </nav>
+            <div class="p-[24px]">
+                 <a href="../index.html" class="flex items-center h-[48px] px-[24px] cursor-pointer transition-colors text-neutral-soft hover:bg-neutral-medium hover:text-neutral-white rounded-md">
+                    <span class="mr-4"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg></span>
+                    <span class="font-medium">Cerrar Sesión</span>
+                </a>
+            </div>
+        </aside>
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <main class="flex-1 overflow-x-hidden overflow-y-auto bg-neutral-bg">
+                <div class="container mx-auto px-6 py-8">
+                    <div class="flex justify-between items-center mb-8">
+                        <div>
+                            <h1 class="text-3xl font-bold text-neutral-dark">Clientes</h1>
+                            <p class="text-neutral-soft">Gestiona tu base de datos de clientes.</p>
+                        </div>
+                        <div class="flex gap-4">
+                             <input type="text" placeholder="🔍 Buscar cliente..." class="px-4 py-2 border rounded-md focus:ring-2 focus:ring-primary"/>
+                             <button class="text-base font-semibold rounded-md py-2 px-4 transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">+ Nuevo Cliente</button>
+                        </div>
+                    </div>
+        
+                    <div class="bg-white rounded-lg shadow-card overflow-hidden">
+                        <table class="w-full">
+                            <thead class="bg-neutral-bg">
+                                <tr>
+                                    <th class="p-4 text-left text-sm font-semibold text-neutral-medium uppercase">Nombre</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-neutral-medium uppercase">Teléfono</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-neutral-medium uppercase">Email</th>
+                                    <th class="p-4 text-center text-sm font-semibold text-neutral-medium uppercase">Visitas</th>
+                                    <th class="p-4 text-left text-sm font-semibold text-neutral-medium uppercase">Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">Juan Pérez</td>
+                                    <td class="p-4 text-neutral-soft">555-1234</td>
+                                    <td class="p-4 text-neutral-soft">juan@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-success text-white">15</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">Carlos Ruiz</td>
+                                    <td class="p-4 text-neutral-soft">555-5678</td>
+                                    <td class="p-4 text-neutral-soft">carlos@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-success text-white">12</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">María López</td>
+                                    <td class="p-4 text-neutral-soft">555-9012</td>
+                                    <td class="p-4 text-neutral-soft">maria@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-alert-yellow text-white">10</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">Ana García</td>
+                                    <td class="p-4 text-neutral-soft">555-3456</td>
+                                    <td class="p-4 text-neutral-soft">ana@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-alert-yellow text-white">8</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">Pedro Martínez</td>
+                                    <td class="p-4 text-neutral-soft">555-7890</td>
+                                    <td class="p-4 text-neutral-soft">pedro@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-alert-yellow text-white">6</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                                <tr class="border-b border-neutral-light hover:bg-neutral-bg">
+                                    <td class="p-4 font-medium text-neutral-dark">Luisa Fernandez</td>
+                                    <td class="p-4 text-neutral-soft">555-1122</td>
+                                    <td class="p-4 text-neutral-soft">luisa@email.com</td>
+                                    <td class="p-4 text-center"><span class="px-3 py-1 text-xs font-bold rounded-full bg-neutral-soft text-white">3</span></td>
+                                    <td class="p-4"><button class="font-semibold text-primary hover:underline">Ver Perfil</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+</body>
+</html>

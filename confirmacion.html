@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¡Reserva Confirmada! - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB',
+            },
+            boxShadow: {
+              'card': '0px 4px 6px rgba(0, 0, 0, 0.1)','elevated': '0px 10px 15px rgba(0, 0, 0, 0.1)',
+            },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-neutral-bg font-sans">
+    <div class="flex flex-col min-h-screen">
+        <header class="sticky top-0 z-50 bg-neutral-white shadow-md h-[80px]">
+            <nav class="container mx-auto px-[24px] flex justify-between items-center h-full">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-dark font-poppins">CitaFácil</span>
+                </a>
+                <div class="hidden md:flex items-center gap-[40px]">
+                    <a href="index.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Inicio</a>
+                    <a href="servicios.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Servicios</a>
+                    <a href="mis-citas.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Mis Citas</a>
+                </div>
+                <div class="flex items-center gap-4">
+                     <a href="admin-login.html" class="text-base font-semibold rounded-md py-[8px] px-[16px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100 text-sm hidden sm:block">Administrador</a>
+                     <a href="servicios.html" class="text-base font-semibold rounded-md transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 py-[12px] px-[24px]">Reservar</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow container mx-auto px-4 py-[64px] flex flex-col items-center justify-center text-center">
+            <div id="confirmation-content" class="invisible">
+                <div class="mx-auto bg-success text-white h-[120px] w-[120px] rounded-full flex items-center justify-center mb-6 animate-bounce">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                </div>
+                <h1 class="text-4xl font-bold text-neutral-dark mb-4">¡Reserva Confirmada!</h1>
+                <p id="greeting-message" class="text-lg text-neutral-soft mb-8">Tu cita ha sido agendada con éxito.</p>
+
+                <div class="w-full max-w-lg bg-green-50 p-8 rounded-lg shadow-elevated border-2 border-success text-left space-y-4 mb-8">
+                    <div class="flex justify-between items-center border-b border-green-200 pb-2">
+                        <span class="text-base font-semibold text-success-dark">Servicio:</span>
+                        <span id="service-name" class="text-lg text-neutral-dark"></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-green-200 pb-2">
+                        <span class="text-base font-semibold text-success-dark">Fecha:</span>
+                        <span id="appointment-date" class="text-lg text-neutral-dark"></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-green-200 pb-2">
+                        <span class="text-base font-semibold text-success-dark">Hora:</span>
+                        <span id="appointment-time" class="text-lg text-neutral-dark"></span>
+                    </div>
+                    <div class="flex justify-between items-center border-b border-green-200 pb-2">
+                        <span class="text-base font-semibold text-success-dark">Precio:</span>
+                        <span id="service-price" class="text-lg text-neutral-dark"></span>
+                    </div>
+                </div>
+                
+                <p class="text-neutral-soft mb-8">📧 Hemos enviado la confirmación a tu email: <span id="customer-email"></span></p>
+
+                <div class="flex justify-center gap-4">
+                    <a href="mis-citas.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100">Ver Mis Citas</a>
+                    <a id="home-button" href="index.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">Volver al Inicio</a>
+                </div>
+            </div>
+             <div id="error-content" class="hidden text-center">
+                <h2 class="text-2xl font-bold text-alert-red mb-4">¡Oops! Algo salió mal.</h2>
+                <p class="text-neutral-soft mb-8">No pudimos encontrar los detalles de tu reserva.</p>
+                <a href="index.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md">Volver al Inicio</a>
+            </div>
+        </main>
+
+        <footer class="bg-neutral-dark text-neutral-light mt-auto">
+            <div class="container mx-auto px-[24px] py-[48px] text-center">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                     <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-white font-poppins">CitaFácil</span>
+                </div>
+                <p class="text-neutral-soft">&copy; 2024 CitaFácil - BarberHouse. Todos los derechos reservados.</p>
+                <p class="text-sm text-neutral-medium mt-2">Proyecto Universitario - 2025</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/confirmacion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agendar Cita - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB',
+            },
+            boxShadow: {
+              'card': '0px 4px 6px rgba(0, 0, 0, 0.1)',
+            },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-neutral-bg font-sans">
+    <div class="flex flex-col min-h-screen">
+        <header class="sticky top-0 z-50 bg-neutral-white shadow-md h-[80px]">
+            <nav class="container mx-auto px-[24px] flex justify-between items-center h-full">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-dark font-poppins">CitaFácil</span>
+                </a>
+                <div class="hidden md:flex items-center gap-[40px]">
+                    <a href="index.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Inicio</a>
+                    <a href="servicios.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Servicios</a>
+                    <a href="mis-citas.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Mis Citas</a>
+                </div>
+                <div class="flex items-center gap-4">
+                     <a href="admin-login.html" class="text-base font-semibold rounded-md py-[8px] px-[16px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100 text-sm hidden sm:block">Administrador</a>
+                     <a href="servicios.html" class="text-base font-semibold rounded-md transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 py-[12px] px-[24px]">Reservar</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow container mx-auto px-4 py-[64px]">
+             <div class="text-center mb-12">
+                <h1 class="text-4xl font-bold text-neutral-dark">Selecciona Fecha y Hora</h1>
+                <p id="service-name" class="text-lg text-neutral-soft mt-2">Cargando servicio...</p>
+            </div>
+            <div class="max-w-4xl mx-auto grid md:grid-cols-2 gap-12">
+                <!-- Calendar -->
+                <div class="bg-neutral-white rounded-lg shadow-card p-6">
+                    <div class="flex justify-between items-center mb-4">
+                         <button class="p-2 rounded-full hover:bg-neutral-light">&lt;</button>
+                        <h3 class="text-xl font-bold text-neutral-dark capitalize">octubre 2025</h3>
+                        <button class="p-2 rounded-full hover:bg-neutral-light">&gt;</button>
+                    </div>
+                    <div id="calendar-grid" class="grid grid-cols-7 gap-2 text-center">
+                        <!-- Day headers -->
+                        <div class="font-semibold text-neutral-soft text-sm">L</div><div class="font-semibold text-neutral-soft text-sm">M</div><div class="font-semibold text-neutral-soft text-sm">M</div><div class="font-semibold text-neutral-soft text-sm">J</div><div class="font-semibold text-neutral-soft text-sm">V</div><div class="font-semibold text-neutral-soft text-sm">S</div><div class="font-semibold text-neutral-soft text-sm">D</div>
+                        <!-- Empty cells for month start -->
+                        <div></div><div></div>
+                        <!-- Days will be populated by JS, example below -->
+                        <button class="day-btn w-10 h-10 rounded-md transition-colors text-neutral-light cursor-not-allowed" data-day="1" disabled>1</button>
+                        <button class="day-btn w-10 h-10 rounded-md transition-colors hover:bg-neutral-light text-neutral-dark" data-day="22">22</button>
+                    </div>
+                </div>
+
+                <!-- Time Slots -->
+                <div>
+                    <h3 class="text-xl font-semibold mb-4 text-neutral-dark">Horarios Disponibles</h3>
+                    <div id="time-slots" class="grid grid-cols-3 gap-3">
+                        <p class="text-neutral-soft col-span-3">Selecciona una fecha para ver los horarios.</p>
+                    </div>
+                </div>
+            </div>
+             <div class="flex justify-center mt-12 gap-4">
+                <a href="servicios.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100">Volver</a>
+                <a id="continue-button" href="formulario.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 opacity-50 pointer-events-none">Continuar</a>
+            </div>
+        </main>
+
+        <footer class="bg-neutral-dark text-neutral-light mt-auto">
+            <div class="container mx-auto px-[24px] py-[48px] text-center">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                     <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-white font-poppins">CitaFácil</span>
+                </div>
+                <p class="text-neutral-soft">&copy; 2024 CitaFácil - BarberHouse. Todos los derechos reservados.</p>
+                <p class="text-sm text-neutral-medium mt-2">Proyecto Universitario - 2025</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/agendar.js" defer></script>
+</body>
+</html>

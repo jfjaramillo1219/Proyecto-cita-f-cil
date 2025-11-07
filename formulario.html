@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Confirmar Datos - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB',
+            },
+            boxShadow: {
+              'card': '0px 4px 6px rgba(0, 0, 0, 0.1)',
+            },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-neutral-bg font-sans">
+    <div class="flex flex-col min-h-screen">
+        <header class="sticky top-0 z-50 bg-neutral-white shadow-md h-[80px]">
+            <nav class="container mx-auto px-[24px] flex justify-between items-center h-full">
+                <a href="index.html" class="flex items-center gap-2 cursor-pointer">
+                    <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-dark font-poppins">CitaFácil</span>
+                </a>
+                <div class="hidden md:flex items-center gap-[40px]">
+                    <a href="index.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Inicio</a>
+                    <a href="servicios.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Servicios</a>
+                    <a href="mis-citas.html" class="text-base font-semibold text-neutral-medium hover:text-primary transition-colors cursor-pointer">Mis Citas</a>
+                </div>
+                <div class="flex items-center gap-4">
+                     <a href="admin-login.html" class="text-base font-semibold rounded-md py-[8px] px-[16px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100 text-sm hidden sm:block">Administrador</a>
+                     <a href="servicios.html" class="text-base font-semibold rounded-md transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5 py-[12px] px-[24px]">Reservar</a>
+                </div>
+            </nav>
+        </header>
+
+        <main class="flex-grow container mx-auto px-4 py-[64px] flex flex-col items-center">
+             <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-neutral-dark">Casi listo, ¡confirma tus datos!</h1>
+                <p class="text-lg text-neutral-soft mt-2">Completa la información para finalizar tu reserva.</p>
+            </div>
+            <form id="customer-form" class="w-full max-w-lg bg-neutral-white p-8 rounded-lg shadow-card">
+                <div class="space-y-6">
+                    <div>
+                        <label for="name" class="block text-sm font-medium text-neutral-dark mb-1">Nombre Completo</label>
+                        <input type="text" id="name" name="name" class="w-full h-[48px] px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 transition-all duration-200 border-neutral-light focus:ring-primary focus:border-primary" placeholder="Ej: Juan Pérez" required>
+                    </div>
+                    <div>
+                        <label for="phone" class="block text-sm font-medium text-neutral-dark mb-1">Teléfono</label>
+                        <input type="tel" id="phone" name="phone" class="w-full h-[48px] px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 transition-all duration-200 border-neutral-light focus:ring-primary focus:border-primary" placeholder="Ej: 3001234567" required>
+                    </div>
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-neutral-dark mb-1">Email</label>
+                        <input type="email" id="email" name="email" class="w-full h-[48px] px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 transition-all duration-200 border-neutral-light focus:ring-primary focus:border-primary" placeholder="Ej: juan.perez@email.com" required>
+                    </div>
+                    <div>
+                         <label for="notes" class="block text-sm font-medium text-neutral-dark mb-1">Notas especiales (opcional)</label>
+                         <textarea id="notes" name="notes" rows="3" class="w-full px-4 py-3 border-2 border-neutral-light rounded-md focus:ring-2 focus:ring-primary focus:border-primary transition" placeholder="¿Alguna preferencia o indicación para el barbero?"></textarea>
+                    </div>
+                </div>
+                 <div class="flex justify-between mt-8">
+                    <a href="agendar.html" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-neutral-white text-neutral-medium border-2 border-neutral-light hover:border-primary hover:text-primary focus:ring-blue-100">Volver</a>
+                    <button type="submit" class="text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                        Confirmar Reserva
+                    </button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="bg-neutral-dark text-neutral-light mt-auto">
+            <div class="container mx-auto px-[24px] py-[48px] text-center">
+                <div class="flex items-center justify-center gap-2 mb-4">
+                     <div class="bg-primary text-neutral-white h-[40px] w-[40px] rounded-full flex items-center justify-center font-bold text-xl">CF</div>
+                    <span class="text-xl font-bold text-neutral-white font-poppins">CitaFácil</span>
+                </div>
+                <p class="text-neutral-soft">&copy; 2024 CitaFácil - BarberHouse. Todos los derechos reservados.</p>
+                <p class="text-sm text-neutral-medium mt-2">Proyecto Universitario - 2025</p>
+            </div>
+        </footer>
+    </div>
+    <script src="js/formulario.js" defer></script>
+</body>
+</html>

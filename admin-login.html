@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Login - CitaFácil</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              poppins: ['Poppins', 'sans-serif'],
+            },
+            colors: {
+              'primary': '#2563EB', 'primary-dark': '#1E40AF', 'primary-light': '#60A5FA', 'secondary': '#7C3AED', 'secondary-dark': '#6D28D9', 'secondary-light': '#A78BFA', 'success': '#10B981', 'success-dark': '#059669', 'success-light': '#34D399', 'alert-yellow': '#F59E0B', 'alert-red': '#EF4444', 'neutral-dark': '#1F2937', 'neutral-medium': '#4B5563', 'neutral-soft': '#6B7280', 'neutral-light': '#E5E7EB', 'neutral-white': '#FFFFFF', 'neutral-bg': '#F9FAFB',
+            },
+            boxShadow: {
+              'modal': '0px 20px 25px rgba(0, 0, 0, 0.15)',
+            },
+          }
+        }
+      }
+    </script>
+</head>
+<body class="bg-neutral-bg font-sans">
+    <div class="min-h-screen flex items-center justify-center bg-gray-100 p-4">
+        <div class="w-full max-w-md bg-neutral-white rounded-xl shadow-modal p-12">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center bg-primary text-neutral-white h-16 w-16 rounded-full mb-4">
+                    <span class="font-bold text-3xl">CF</span>
+                </div>
+                <h1 class="text-2xl font-bold text-neutral-dark">Acceso Administrador</h1>
+            </div>
+            <form action="admin/dashboard.html" class="space-y-6">
+                <div>
+                    <label for="username" class="block text-sm font-medium text-neutral-dark mb-1">Usuario</label>
+                    <input id="username" name="username" type="text" value="admin" class="w-full h-[48px] px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 transition-all duration-200 border-neutral-light focus:ring-primary focus:border-primary" placeholder="nombre@ejemplo.com">
+                </div>
+                <div>
+                    <label for="password" class="block text-sm font-medium text-neutral-dark mb-1">Contraseña</label>
+                    <input id="password" name="password" type="password" value="password" class="w-full h-[48px] px-4 py-2 border-2 rounded-md focus:outline-none focus:ring-2 transition-all duration-200 border-neutral-light focus:ring-primary focus:border-primary">
+                </div>
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <input id="remember-me" name="remember-me" type="checkbox" class="h-4 w-4 text-primary focus:ring-primary-dark border-gray-300 rounded">
+                        <label for="remember-me" class="ml-2 block text-sm text-neutral-dark">
+                            Recordarme
+                        </label>
+                    </div>
+                    <div class="text-sm">
+                        <a href="#" class="font-medium text-primary hover:text-primary-dark">
+                            ¿Olvidaste tu contraseña?
+                        </a>
+                    </div>
+                </div>
+                <button type="submit" class="w-full text-base font-semibold rounded-md py-[12px] px-[32px] transition-all duration-300 ease-in-out focus:outline-none focus:ring-4 bg-primary text-neutral-white hover:bg-primary-dark focus:ring-blue-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
+                    Iniciar Sesión
+                </button>
+            </form>
+             <div class="text-center mt-6">
+                <a href="index.html" class="text-sm font-medium text-primary hover:text-primary-dark">&larr; Volver al sitio web</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
